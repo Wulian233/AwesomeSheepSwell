@@ -2,27 +2,24 @@ package com.wulian.awesomesheepswell.mixin.client;
 
 import com.wulian.awesomesheepswell.AwesomeSheepSwell;
 import com.wulian.awesomesheepswell.IThickness;
+//? if <1.20 {
+/*import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+*///?}
 import net.minecraft.client.model.QuadrupedModel;
-import net.minecraft.client.model.animal.sheep.SheepFurModel;
 import net.minecraft.client.model.geom.ModelPart;
+//? if >=1.21.11 {
+import net.minecraft.client.model.animal.sheep.SheepFurModel;
 import net.minecraft.client.renderer.entity.state.SheepRenderState;
+//?} else {
+/*import net.minecraft.client.model.SheepFurModel;
+import net.minecraft.world.entity.animal.Sheep;
+*///?}
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-//? if <1.20 {
-/*import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-*/
-//?}
-//? if >=1.21.11 {
-//?} else {
-/*import net.minecraft.client.model.SheepFurModel;
-import net.minecraft.world.entity.animal.Sheep;
-*/
-//?}
 
 @Mixin(SheepFurModel.class)
 public abstract class SheepFurModelMixin extends QuadrupedModel</*? if >=1.21.11 {*/ SheepRenderState /*?} else {*/ /*Sheep *//*?}*/> {

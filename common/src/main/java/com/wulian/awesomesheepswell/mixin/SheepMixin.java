@@ -2,40 +2,36 @@ package com.wulian.awesomesheepswell.mixin;
 
 import com.wulian.awesomesheepswell.AwesomeSheepSwell;
 import com.wulian.awesomesheepswell.IThickness;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.world.entity.SpawnGroupData;
+//? if >=1.21.11 {
 import net.minecraft.world.entity.animal.sheep.Sheep;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+//?} else {
+/*import net.minecraft.world.entity.animal.Sheep;
+import net.minecraft.nbt.CompoundTag;
+*///?}
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.world.entity.SpawnGroupData;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+//? if <1.21.11 {
+/*import org.spongepowered.asm.mixin.injection.ModifyVariable;
+*///?}
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import java.util.Optional;
-
-//? if >=1.21.11 {
-//?} else {
-/*import net.minecraft.world.entity.animal.Sheep;
-import net.minecraft.nbt.CompoundTag;
-*/
-//?}
-//? if <1.21.11 {
-/*import org.spongepowered.asm.mixin.injection.ModifyVariable;
- */
-//?}
 //? if <=1.20.1 {
 /*import net.minecraft.world.item.ItemStack;
 import net.minecraft.tags.ItemTags;
 
 import java.util.ArrayList;
 import java.util.List;
-*/
-//?}
+*///?}
+import java.util.Optional;
 
 @Mixin(Sheep.class)
 public abstract class SheepMixin implements IThickness {

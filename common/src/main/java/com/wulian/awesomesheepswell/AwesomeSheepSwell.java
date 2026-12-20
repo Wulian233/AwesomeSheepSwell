@@ -2,22 +2,20 @@ package com.wulian.awesomesheepswell;
 
 import me.shedaniel.autoconfig.AutoConfig;
 import me.shedaniel.autoconfig.serializer.JanksonConfigSerializer;
-import net.minecraft.tags.ItemTags;
+//? if >=1.21.11 {
 import net.minecraft.world.entity.animal.sheep.Sheep;
+//?} else {
+/*import net.minecraft.world.entity.animal.Sheep;
+ *///?}
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import java.util.Random;
 import java.util.function.Consumer;
+//? if >=26.3 {
 import java.util.function.ObjIntConsumer;
 import java.util.function.ToIntFunction;
-
-//? if >=1.21.11 {
-//?} else {
-/*import net.minecraft.world.entity.animal.Sheep;
- */
-//?}
-//? if >=26.3 {
 //?}
 
 public class AwesomeSheepSwell {

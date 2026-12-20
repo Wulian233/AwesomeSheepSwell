@@ -3,24 +3,22 @@ package com.wulian.awesomesheepswell.mixin;
 import com.wulian.awesomesheepswell.AwesomeSheepSwell;
 import com.wulian.awesomesheepswell.IThickness;
 import net.minecraft.world.entity.LivingEntity;
+//? if >=1.21.11 {
 import net.minecraft.world.entity.animal.sheep.Sheep;
+//?} else {
+/*import net.minecraft.world.entity.animal.Sheep;
+*///?}
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+//? if <1.20 {
+/*import org.spongepowered.asm.mixin.injection.Group;
+*///?}
 
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
-
-//? if >=1.21.11 {
-//?} else {
-/*import net.minecraft.world.entity.animal.Sheep;
- */
-//?}
-//? if <1.20 {
-/*import org.spongepowered.asm.mixin.injection.Group;
- */
-//?}
 
 @Mixin(LivingEntity.class)
 public class LivingEntityMixin {

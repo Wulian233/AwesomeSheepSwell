@@ -2,31 +2,29 @@ package com.wulian.awesomesheepswell.neoforge;
 
 import com.wulian.awesomesheepswell.AwesomeSheepSwell;
 import com.wulian.awesomesheepswell.Config;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.ModList;
-import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+//? if >=26.1 {
+import net.neoforged.bus.api.IEventBus;
+//?}
+//? if >=26.3 {
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.function.Supplier;
-
-import static me.shedaniel.autoconfig.AutoConfigClient.getConfigScreen;
-
-//? if >=26.1 {
-//?}
-//? if >=26.3 {
 //?}
 //? if >=1.20.6 {
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 //?} else {
 /*import net.neoforged.neoforge.client.ConfigScreenHandler;
- */
-//?}
+ *///?}
+
 //? if >=1.21.11 {
+import static me.shedaniel.autoconfig.AutoConfigClient.getConfigScreen;
 //?} else {
 /*import static me.shedaniel.autoconfig.AutoConfig.getConfigScreen;
 *///?}
