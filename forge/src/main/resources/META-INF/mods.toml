@@ -1,12 +1,12 @@
 modLoader = "javafml"
-loaderVersion = "[38,)"
+loaderVersion = "*"
 issueTrackerURL = "https://github.com/Wulian233/AwesomeSheepSwell/issues"
 license = "GPL3"
 
 [[mods]]
-modId = "awesomesheepswell"
+modId = "${id}"
 version = "${version}"
-displayName = "Awesome Sheep Swell"
+displayName = "${name}"
 displayURL = "https://github.com/Wulian233/AwesomeSheepSwell"
 authors = "Wulian233"
 credits = "suppergerrie2"
@@ -15,23 +15,16 @@ The wool thickens as the sheep eats grass, and you'll get more wool when sheared
 '''
 logoFile = "icon.png"
 
-[[dependencies.awesomesheepswell]]
+[[dependencies.${ id }]]
 modId = "minecraft"
 mandatory = true
-versionRange = "[1.18,1.19)"
+versionRange = "${minecraft}"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.awesomesheepswell]]
+[[dependencies.${ id }]]
 modId = "cloth_config"
 mandatory = true
 versionRange = "[1,)"
-ordering = "AFTER"
-side = "BOTH"
-
-[[dependencies.awesomesheepswell]]
-modId = "architectury"
-mandatory = true
-versionRange = "[4,)"
 ordering = "AFTER"
 side = "BOTH"

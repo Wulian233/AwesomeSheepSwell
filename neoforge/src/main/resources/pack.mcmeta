@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "description": "Awesome Sheep Swell",
+    ${packFormatMetadata}
+  }
+}

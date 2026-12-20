@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "awesomesheepswell",
+  "id": "${id}",
   "version": "${version}",
-  "name": "Awesome Sheep Swell",
+  "name": "${name}",
   "description": "The wool thickens as the sheep eats grass, and you'll get more wool when sheared!",
   "authors": [
     "Wulian233"
@@ -15,20 +15,18 @@
   "environment": "*",
   "icon": "icon.png",
   "entrypoints": {
-    "client": [
-      "com.wulian.awesomesheepswell.fabric.AwesomeSheepSwellFabric"
-    ],
     "modmenu": [
       "com.wulian.awesomesheepswell.fabric.ModMenuIntegration"
+    ],
+    "main": [
+      "com.wulian.awesomesheepswell.fabric.AwesomeSheepSwellFabric"
     ]
   },
   "mixins": [
     "awesomesheepswell.mixins.json"
   ],
   "depends": {
-    "architectury": "*",
-    "fabric": "*",
-    "minecraft": "1.18.x",
+    "minecraft": "${minecraft}",
     "cloth-config2": "*"
   }
 }

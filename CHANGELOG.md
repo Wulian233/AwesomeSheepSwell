@@ -1,5 +1,11 @@
 # Changelogs
 
+## 2.0.0
+
+- Rewrite all the code
+- Support 1.21-1.21.1, 1.21.11-26.4.1
+- Fix the issue where wool drops the wrong amount when using automation tools from other mods
+
 ## 1.3.2
 
 - Fixed incorrect wool drops when killing sheep
@@ -7,7 +13,8 @@
 ## 1.3.1
 
 - Fixed a crash caused when shearing sheep dyed with dyes from the Dye Depot mod.
-- Sheep dyed with unknown or unsupported dyes will now drop white wool by default instead of causing a game crash when sheared.
+- Sheep dyed with unknown or unsupported dyes will now drop white wool by default instead of causing a game crash when
+  sheared.
 
 ## 1.3.0
 

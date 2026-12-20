@@ -2,11 +2,14 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.wulian.awesomesheepswell.mixin",
-  "compatibilityLevel": "JAVA_17",
+  "compatibilityLevel": "${javaCompatibility}",
   "mixins": [
     "LivingEntityMixin",
-    "SheepAccessor",
     "SheepMixin"
+  ],
+  "client": [
+    "client.SheepFurModelMixin",
+    "client.SheepWoolLayerMixin"${entityRenderersMixin}
   ],
   "injectors": {
     "defaultRequire": 1

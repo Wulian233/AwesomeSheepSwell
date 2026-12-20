@@ -1,19 +1,41 @@
 package com.wulian.awesomesheepswell.entities.rendering;
 
-import net.minecraft.client.render.entity.EntityRendererFactory;
-import net.minecraft.client.render.entity.MobEntityRenderer;
-import net.minecraft.client.render.entity.model.EntityModelLayers;
-import net.minecraft.entity.passive.SheepEntity;
-import net.minecraft.util.Identifier;
+//? if >=1.21.11 {
+import com.wulian.awesomesheepswell.IThickness;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.state.SheepRenderState;
+import net.minecraft.world.entity.animal.sheep.Sheep;
 
-public class SheepRenderer extends MobEntityRenderer<SheepEntity, SheepEntityModel<SheepEntity>> {
-    public SheepRenderer(EntityRendererFactory.Context context) {
-        super(context, new SheepEntityModel<>(context.getPart(EntityModelLayers.SHEEP)), 0.7f);
-        this.addFeature(new SheepWoolFeatureRenderer(this, context.getModelLoader()));
+public class SheepRenderer extends net.minecraft.client.renderer.entity.SheepRenderer {
+    public SheepRenderer(EntityRendererProvider.Context context) {
+        super(context);
     }
 
     @Override
-    public Identifier getTexture(SheepEntity entity) {
-        return new Identifier("textures/entity/sheep/sheep.png");
+    public SheepRenderState createRenderState() {
+        return new WoolRenderState();
+    }
+
+    @Override
+    public void extractRenderState(Sheep sheep, SheepRenderState state, float tickDelta) {
+        super.extractRenderState(sheep, state, tickDelta);
+        if (state instanceof WoolRenderState woolState) {
+            woolState.setThickness(((IThickness) sheep).getThickness());
+        }
+    }
+
+    private static class WoolRenderState extends SheepRenderState implements IThickness {
+        private int thickness;
+
+        @Override
+        public int getThickness() {
+            return thickness;
+        }
+
+        @Override
+        public void setThickness(int thickness) {
+            this.thickness = thickness;
+        }
     }
 }
+//?}

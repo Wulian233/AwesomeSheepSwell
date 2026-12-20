@@ -1,0 +1,37 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "shear_sheep": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:sheep",
+            "minecraft:nbt": "{Sheared:1b}"
+          }
+        },
+        "item": {
+          "items": "minecraft:shears"
+        }
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.husbandry.shear_sheep.description"
+    },
+    "icon": {
+      "id": "minecraft:white_wool"
+    },
+    "title": {
+      "translate": "advancements.husbandry.shear_sheep.title"
+    }
+  },
+  "requirements": [
+    [
+      "shear_sheep"
+    ]
+  ]
+}

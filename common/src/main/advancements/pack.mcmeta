@@ -1,0 +1,16 @@
+{
+  "pack": {
+    "description": "Awesome Sheep Swell",
+    "min_format": [88, 0],
+    "max_format": [121, 0]
+  },
+  "overlays": {
+    "entries": [
+      {
+        "directory": "overlay_26_2",
+        "min_format": [107, 1],
+        "max_format": [107, 1]
+      }
+    ]
+  }
+}
