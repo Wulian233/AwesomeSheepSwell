@@ -1,6 +1,6 @@
 package com.wulian.awesomesheepswell.mixin.client;
 
-//? if >=1.21.11 {
+//? if >=1.21.11 && <26.4 {
 import com.wulian.awesomesheepswell.entities.rendering.SheepRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;

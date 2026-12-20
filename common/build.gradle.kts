@@ -54,7 +54,11 @@ java {
 expandModMetadata(
     listOf("awesomesheepswell.mixins.json"),
     "javaCompatibility" to "JAVA_${requiredJava.majorVersion}",
-    "entityRenderersMixin" to if (stonecutter.current.parsed >= "1.21.11") ", \"client.EntityRenderersMixin\"" else ""
+    "entityRenderersMixin" to when {
+        stonecutter.current.parsed >= "26.4" -> ", \"client.SheepRendererMixin\", \"client.SheepRenderStateMixin\""
+        stonecutter.current.parsed >= "1.21.11" -> ", \"client.EntityRenderersMixin\""
+        else -> ""
+    }
 )
 
 tasks.withType<JavaCompile>().configureEach {
@@ -84,7 +88,11 @@ tasks.processResources {
         }
     }
     if (usesLootCondition) {
-        from(advancementTemplates.resolve("pack.mcmeta"))
+        from(advancementTemplates.resolve("pack.mcmeta")) {
+            if (stonecutter.current.parsed >= "26.4") {
+                filter { line: String -> line.replace("\"max_format\": [121, 0]", "\"max_format\": [129, 0]") }
+            }
+        }
         from(advancementTemplates.resolve("26.2-overlay/$shearSheepFile")) {
             into("$minecraft262Overlay/$shearSheepDirectory")
         }
